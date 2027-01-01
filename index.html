@@ -281,6 +281,7 @@ body.admin .snd-btn{display:none}
 .hero h1 em{font-style:normal; color:var(--orange)}
 .hero p{margin-top:14px; max-width:46ch; color:var(--muted); font-size:15px}
 .hero-cta{display:flex; gap:10px; margin-top:22px; flex-wrap:wrap}
+  [dir=ltr] .hero-cta .btn-primary svg{transform:scaleX(-1)}
 .hero-art{position:relative; margin-top:24px; display:grid; grid-template-columns:1fr 1fr; gap:10px; min-width:0}
 .hero-art .tile{aspect-ratio:4/5}
 .hero-art .tile:nth-child(3){display:none}
@@ -308,6 +309,15 @@ body.admin .snd-btn{display:none}
   .hero-bleed .hero-scrim{display:block; background:linear-gradient(270deg, rgba(250,247,242,.99) 0%, rgba(250,247,242,.95) 26%, rgba(250,247,242,.55) 44%, rgba(250,247,242,0) 60%)}
   [dir=ltr] .hero-bleed .hero-scrim{background:linear-gradient(90deg, rgba(250,247,242,.99) 0%, rgba(250,247,242,.95) 26%, rgba(250,247,242,.55) 44%, rgba(250,247,242,0) 60%)}
   .hero-bleed .hero-inner-bleed{margin-top:0; position:absolute; inset:0; display:flex; align-items:center; padding-top:0; padding-bottom:0}
+  /* ---------- hero g/h: فيديو كامل التباين + بلوك نص ---------- */
+  .hero--g .hero-scrim,.hero--h .hero-scrim{display:none}
+  .hero--g .hero-inner-bleed,.hero--h .hero-inner-bleed{margin-top:0; position:absolute; inset:0; display:flex; align-items:center; padding-top:0; padding-bottom:0}
+  .hero--g .hero-copy,.hero--h .hero-copy{max-width:470px; margin-inline-start:clamp(14px,4.5vw,64px); padding:26px 30px 28px; border-radius:20px}
+  .hero--g .hero-copy{background:#faf7f2; box-shadow:0 26px 70px rgba(27,23,18,.22), 0 2px 0 rgba(255,255,255,.6) inset}
+  .hero--h .hero-copy{background:rgba(250,247,242,.62); backdrop-filter:blur(10px) saturate(1.05); -webkit-backdrop-filter:blur(10px) saturate(1.05); box-shadow:0 26px 70px rgba(27,23,18,.24)}
+  .hero--h .hero-media::after{content:''; position:absolute; inset:0; pointer-events:none; background:radial-gradient(ellipse at 50% 45%, rgba(20,15,10,0) 42%, rgba(20,15,10,.42) 100%)}
+  .hero--h .hero-over,.hero--g .hero-over{z-index:3}
+
   .hero-cats{position:absolute; inset-inline:0; bottom:0; padding-bottom:16px}
   .hero-bleed{padding-bottom:56px}
   .lookbook{grid-template-columns:1.05fr .95fr}
@@ -1695,7 +1705,7 @@ function viewHome(){
   const best = DB.products.filter(p=>p.tag==='الأكثر مبيعاً').concat(DB.products.filter(p=>p.tag!=='الأكثر مبيعاً')).slice(0,4);
   const hero = featured.slice(0,3);
   /* PLACEHOLDER: صورة الهيرو من vegaegy.com (مؤقتة للعرض) — تتبدل بصورة 20o */
-  const hv = (new URLSearchParams(location.search).get('hero') || '').toLowerCase();
+  const hv = (new URLSearchParams(location.search).get('hero') || 'g').toLowerCase();
   const heroImg = hv ? PHOTO.phHeroClean : PHOTO.phHeroUser;
   const heroLogo = hv === 'a'
     ? `<div class="hero-logo hero-logo--soft"><img src="${LOGO}" alt="20o" width="360" height="148"></div>`
@@ -1726,13 +1736,11 @@ function viewHome(){
         data-poster-desk="poster-desk.jpg" data-poster-mob="poster-mob.jpg"
         aria-label="لوك شتاء 2027 — 20o"></video>
       ${heroLogo}
-      ${hots.map(h=>`<button class="hs" data-hot="${h.pid}" style="--hx:${h.x}%; --hy:${h.y}%" aria-label="شوف المنتج"><span class="hs-dot"></span></button>`).join('')}
       <div class="hero-over">
         <a class="hero-cat-link" href="#/shop?cat=hoodies">TOPS <i>→</i></a>
         <a class="hero-cat-link" href="#/shop?cat=pants">BOTTOMS <i>→</i></a>
         <span class="hero-look">SHOP THE LOOK</span>
       </div>
-      <div class="hot-card" id="hotCard" hidden></div>
     </div>
     <div class="hero-scrim" aria-hidden="true"></div>
     <div class="wrap hero-inner hero-inner-bleed">
