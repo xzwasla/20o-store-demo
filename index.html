@@ -242,7 +242,7 @@ body{padding-bottom:76px}
   .hero--p .hero-inner-bleed{padding-top:18px}
   .hero--p .hero-copy{background:none; box-shadow:none; backdrop-filter:none; -webkit-backdrop-filter:none; max-width:none; margin:0; padding:0}
   .hero--p .hero-scrim{display:none}
-  #heroVid{transition:opacity .26s ease}
+  #heroVid{transition:opacity .5s ease}
   .hero--d .hero-media{height:clamp(240px,62vw,340px); border-radius:0}
   .hero--d .hero-inner-bleed{padding-top:18px}
 }
@@ -770,6 +770,7 @@ footer.site-foot{border-top:1px solid var(--line); padding:26px 0 34px; margin-t
 /* ---------- hero z: 100vh + نص أبيض في النص (مرجع الطارق) ---------- */
 .hero.hero--z{margin-top:calc(-1 * var(--header-h)); padding:0; background:#0b0a09}
 .hero.hero--z .hero-media{height:100vh}
+.hero.hero--z #heroVid{transition:opacity .5s ease}
 .hero.hero--z .hero-scrim{display:none !important}
 .hero.hero--z .hero-inner-bleed{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; padding:calc(var(--header-h) + 16px) 24px 40px}
 .hero.hero--z .hero-copy{max-width:860px; margin:0 auto; padding:0; background:none; box-shadow:none; backdrop-filter:none; -webkit-backdrop-filter:none; color:#fff; text-align:center}
@@ -3157,13 +3158,14 @@ function initHeroVideo(){
   let i = 0;
   const c = navigator.connection || {};
   const slow = c.saveData === true || /^(slow-2g|2g)$/.test(c.effectiveType || '');
-  const start = () => { const pr = v.play(); if(pr && pr.catch) pr.catch(()=>{}); };
-  const load = () => { v.src = list[i]; v.load(); start(); };
+  const RATE = 0.72;
+  const start = () => { v.playbackRate = RATE; const pr = v.play(); if(pr && pr.catch) pr.catch(()=>{}); };
+  const load = () => { v.src = list[i]; v.load(); v.playbackRate = RATE; start(); };
   if(slow) return;
   load();
   v.addEventListener('ended', () => {
     v.style.opacity = '0';
-    setTimeout(() => { i = (i + 1) % list.length; load(); v.style.opacity = '1'; }, 260);
+    setTimeout(() => { i = (i + 1) % list.length; load(); v.style.opacity = '1'; }, 520);
   });
   document.addEventListener('visibilitychange', () => { if(document.hidden) v.pause(); else start(); });
 }
