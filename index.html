@@ -207,9 +207,42 @@ body{padding-bottom:76px}
   .hero--d .hero-media{grid-column:2; grid-row:1; height:clamp(380px,42vw,540px); border-radius:var(--r-lg); overflow:hidden; margin-inline-start:26px; box-shadow:0 24px 60px rgba(27,23,18,.10)}
   .hero--d .hero-inner-bleed{grid-column:1; grid-row:1; align-self:center; padding-top:0; padding-inline-end:26px}
   .hero--d .hero-scrim{display:none}
+  /* ---------- hero p: فيديو نص الشاشة والنص جنبه ---------- */
+  .hero--p{display:grid; grid-template-columns:1.06fr .94fr; align-items:center; padding:20px 0 0; overflow:visible}
+  .hero--p .hero-media{grid-column:2; grid-row:1; height:clamp(420px,46vw,580px); border-radius:0; box-shadow:none; margin-inline-start:0}
+  .hero--p .hero-inner-bleed{grid-column:1; grid-row:1; align-self:center; padding-top:0; padding-inline-end:26px}
+  .hero--p .hero-scrim{display:none}
+  .hero--p .hero-copy{background:none; box-shadow:none; backdrop-filter:none; -webkit-backdrop-filter:none; max-width:520px; margin:0; padding:0}
+  .hero--p .hero-cats{grid-column:1 / -1; grid-row:2; padding-top:22px}
+  /* ---------- hero v: فيديو full-bleed + نص فوقه بتدرج داكن ---------- */
+  .hero--v .hero-media{height:clamp(440px,52vw,620px)}
+  .hero--v .hero-inner-bleed{position:absolute; inset:0; display:flex; align-items:center; padding:0}
+  .hero--v .hero-copy{max-width:520px; margin:0; padding:0; background:none; box-shadow:none; backdrop-filter:none; -webkit-backdrop-filter:none; color:#fff}
+  .hero--v .hero-copy h1{color:#fff; text-shadow:0 2px 18px rgba(0,0,0,.28)}
+  .hero--v .hero-copy p{color:rgba(255,255,255,.9); text-shadow:0 1px 10px rgba(0,0,0,.3)}
+  .hero--v .hero-eyebrow{background:rgba(12,9,7,.42); color:#fff; border-color:rgba(255,255,255,.38)}
+  .hero--v .hero-scrim{display:block; background:linear-gradient(270deg, rgba(12,9,7,.45) 0%, rgba(12,9,7,.26) 30%, rgba(12,9,7,0) 62%)}
+  [dir=ltr] .hero--v .hero-scrim{background:linear-gradient(90deg, rgba(12,9,7,.45) 0%, rgba(12,9,7,.26) 30%, rgba(12,9,7,0) 62%)}
+
   .hero--d .hero-cats{grid-column:1 / -1; grid-row:2; padding-top:22px}
 }
 @media(max-width:819px){
+  .hero--v .hero-media{height:clamp(540px,132vw,680px)}
+  .hero--v .hero-inner-bleed{position:absolute; inset:0; display:flex; align-items:flex-end; padding:0 0 78px}
+  .hero--v .hero-copy{background:none; box-shadow:none; max-width:none; margin:0; padding:0; color:#fff}
+  .hero--v .hero-copy h1{color:#fff}
+  .hero--v .hero-copy p{color:rgba(255,255,255,.9)}
+  .hero--v .hero-eyebrow{background:rgba(12,9,7,.42); color:#fff; border-color:rgba(255,255,255,.38)}
+  .hero--v .hero-cats{position:static; padding-top:14px; padding-bottom:18px; background:var(--bg)}
+  .hero--v .hero-over{display:none}
+  .hero--v .hero-inner-bleed{position:absolute; top:0; inset-inline:0; bottom:auto; height:clamp(540px,132vw,680px); display:flex; align-items:flex-end; padding:0 16px 22px}
+  .hero--v .hero-scrim{display:block; inset:0 0 auto 0; height:clamp(540px,132vw,680px); background:linear-gradient(0deg, rgba(12,9,7,.78) 0%, rgba(12,9,7,.45) 42%, rgba(12,9,7,0) 78%)}
+
+  .hero--p .hero-media{height:clamp(260px,66vw,380px)}
+  .hero--p .hero-inner-bleed{padding-top:18px}
+  .hero--p .hero-copy{background:none; box-shadow:none; backdrop-filter:none; -webkit-backdrop-filter:none; max-width:none; margin:0; padding:0}
+  .hero--p .hero-scrim{display:none}
+  #heroVid{transition:opacity .26s ease}
   .hero--d .hero-media{height:clamp(240px,62vw,340px); border-radius:0}
   .hero--d .hero-inner-bleed{padding-top:18px}
 }
@@ -733,6 +766,44 @@ footer.site-foot{border-top:1px solid var(--line); padding:26px 0 34px; margin-t
 .wa-float:hover{background:var(--orange-deep)}
 .wa-float svg{width:26px; height:26px}
 @media(min-width:900px){.wa-float{bottom:24px}}
+
+/* ---------- hero z: 100vh + نص أبيض في النص (مرجع الطارق) ---------- */
+.hero.hero--z{margin-top:calc(-1 * var(--header-h)); padding:0; background:#0b0a09}
+.hero.hero--z .hero-media{height:100vh}
+.hero.hero--z .hero-scrim{display:none !important}
+.hero.hero--z .hero-inner-bleed{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; padding:calc(var(--header-h) + 16px) 24px 40px}
+.hero.hero--z .hero-copy{max-width:860px; margin:0 auto; padding:0; background:none; box-shadow:none; backdrop-filter:none; -webkit-backdrop-filter:none; color:#fff; text-align:center}
+.hero.hero--z .hero-copy h1{color:#fff; font-size:clamp(30px,4.6vw,62px); line-height:1.12; text-shadow:0 2px 20px rgba(0,0,0,.4)}
+.hero.hero--z .hero-copy p{color:rgba(255,255,255,.95); max-width:600px; margin-inline:auto; text-shadow:0 1px 12px rgba(0,0,0,.45)}
+.hero.hero--z .hero-eyebrow{background:rgba(0,0,0,.42); color:#fff; border-color:rgba(255,255,255,.45); margin-inline:auto}
+.hero.hero--z .hero-cta{justify-content:center}
+.hero.hero--z .hero-cta .btn:not(.btn-primary){background:rgba(255,255,255,.14); color:#fff; border-color:rgba(255,255,255,.42)}
+.hero.hero--z .hero-over{display:none}
+.hero.hero--z .hero-cats{position:absolute; inset-inline:0; bottom:20px; justify-content:center; padding:0; background:transparent}
+.hero.hero--z .hero-cats .hero-chip{background:rgba(255,255,255,.14); color:#fff; border-color:rgba(255,255,255,.34)}
+body.hero-clear .site-header{background:transparent !important; border-bottom-color:transparent !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important}
+body.hero-clear .site-header .top-nav a{color:rgba(255,255,255,.92)}
+body.hero-clear .site-header .top-nav a.active{color:#fff; background:var(--orange)}
+body.hero-clear .site-header .logo small{color:rgba(255,255,255,.78)}
+body.hero-clear .site-header .lang-btn,body.hero-clear .site-header .admin-link{background:rgba(255,255,255,.16); color:#fff; border-color:rgba(255,255,255,.4)}
+body.hero-clear .site-header .icon-btn{background:rgba(255,255,255,.16); color:#fff; border-color:rgba(255,255,255,.4)}
+@media(max-width:819px){
+  .hero.hero--z .hero-inner-bleed{padding:calc(var(--header-h) + 10px) 18px 96px}
+  .hero.hero--z .hero-copy h1{font-size:clamp(28px,8.2vw,42px)}
+  .hero.hero--z .hero-copy p{font-size:14px}
+  .hero.hero--z .hero-cats{justify-content:flex-start; bottom:12px}
+}
+
+/* ---------- سكشن فيديوهات المحل ---------- */
+.shop-vids{display:grid; grid-template-columns:repeat(4,1fr); gap:14px}
+.shop-vid{margin:0; border-radius:16px; overflow:hidden; background:var(--surface2); border:1px solid var(--line); box-shadow:0 10px 26px rgba(27,23,18,.07)}
+.shop-vid video{display:block; width:100%; aspect-ratio:9/16; object-fit:cover; background:#0b0a09}
+.shop-vid figcaption{padding:9px 11px; font-size:12.5px; font-weight:800; color:var(--muted); background:var(--surface)}
+@media(max-width:819px){
+  .shop-vids{display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; padding-bottom:6px; margin-inline:-14px; padding-inline:14px}
+  .shop-vids::-webkit-scrollbar{display:none}
+  .shop-vid{flex:0 0 68%; scroll-snap-align:start}
+}
 </style>
 </head>
 <body>
@@ -1481,6 +1552,9 @@ function render(){
   if(window.__reveal) window.__reveal();
   if(parts[0]==='shop' || !parts[0]){ /* focus preserved by caller */ }
   if(typeof initHeroVideo === 'function') initHeroVideo();
+  const zHero = document.querySelector('.hero--z');
+  document.body.classList.toggle('hero-clear', !!zHero);
+  if(zHero){ const lg = document.querySelector('.site-header .brand-logo'); if(lg) lg.src = LOGO_CHROME; }
   if(window.__afterRender) { window.__afterRender(); window.__afterRender = null; }
 }
 window.addEventListener('hashchange', render);
@@ -1705,7 +1779,7 @@ function viewHome(){
   const best = DB.products.filter(p=>p.tag==='الأكثر مبيعاً').concat(DB.products.filter(p=>p.tag!=='الأكثر مبيعاً')).slice(0,4);
   const hero = featured.slice(0,3);
   /* PLACEHOLDER: صورة الهيرو من vegaegy.com (مؤقتة للعرض) — تتبدل بصورة 20o */
-  const hv = (new URLSearchParams(location.search).get('hero') || 'g').toLowerCase();
+  const hv = (new URLSearchParams(location.search).get('hero') || 'z').toLowerCase();
   const heroImg = hv ? PHOTO.phHeroClean : PHOTO.phHeroUser;
   const heroLogo = hv === 'a'
     ? `<div class="hero-logo hero-logo--soft"><img src="${LOGO}" alt="20o" width="360" height="148"></div>`
@@ -1731,7 +1805,7 @@ function viewHome(){
   ${storeHeader('home')}
   <section class="hero hero-bleed${hv?' hero--'+hv:''}">
     <div class="hero-media hero-par${hv?' hero-par--'+hv:''}" id="heroPar" data-hero="${hv}">
-<img class="hero-img" src="${PHOTO.phHeroUser}" alt="لوك شتاء 2027 — 20o" width="1600" height="900" fetchpriority="high">
+<video class="hero-img hero-video" id="heroVid" autoplay muted playsinline preload="metadata" poster="poster-hero.jpg" data-list="hero-1.mp4,hero-2.mp4,hero-3.mp4,hero-4.mp4" aria-label="جولة في فرع 20o"></video>
       ${heroLogo}
       <div class="hero-over">
         <a class="hero-cat-link" href="#/shop?cat=hoodies">TOPS <i>→</i></a>
@@ -1805,6 +1879,20 @@ function viewHome(){
           <span class="bt-name">${esc(b)}</span><span class="bt-count">${n===1?'منتج واحد':n+' منتجات'}</span>
         </a>`;
       }).join('')}
+    </div>
+  </div></section>
+
+  <section class="section shop-vid-sec"><div class="wrap">
+    <div class="section-head">
+      <div><div class="kicker">جولة في الفرع</div><h2>من المحل</h2></div>
+      <span class="link-more" style="opacity:.7">فيديوهات من الفرعين</span>
+    </div>
+    <div class="shop-vids">
+      ${['hero-1.mp4','hero-2.mp4','hero-3.mp4','hero-4.mp4'].map((f,i)=>`
+        <figure class="shop-vid">
+          <video src="${f}" poster="poster-v${i+1}.jpg" controls muted loop playsinline preload="none" aria-label="فيديو من فرع 20o ${i+1}"></video>
+          <figcaption>${['الفرع — أحدث الدروب','قطع وصلت جديد','جولة في الرفوف','لوك من الفرع'][i]}</figcaption>
+        </figure>`).join('')}
     </div>
   </div></section>
 
@@ -3063,17 +3151,21 @@ boot();
 function initHeroVideo(){
   const v = document.getElementById('heroVid');
   if(!v || v.dataset.ready === '1') return;
-  const small = window.matchMedia('(max-width:819px)').matches;
+  const list = (v.dataset.list || '').split(',').map(s=>s.trim()).filter(Boolean);
+  if(!list.length) return;
+  v.dataset.ready = '1';
+  let i = 0;
   const c = navigator.connection || {};
   const slow = c.saveData === true || /^(slow-2g|2g)$/.test(c.effectiveType || '');
-  v.poster = small ? v.dataset.posterMob : v.dataset.posterDesk;
+  const start = () => { const pr = v.play(); if(pr && pr.catch) pr.catch(()=>{}); };
+  const load = () => { v.src = list[i]; v.load(); start(); };
   if(slow) return;
-  v.dataset.ready = '1';
-  v.src = small ? v.dataset.mob : v.dataset.desk;
-  v.load();
-  const play = () => { const pr = v.play(); if(pr && pr.catch) pr.catch(()=>{}); };
-  play();
-  document.addEventListener('visibilitychange', () => { if(document.hidden) v.pause(); else play(); });
+  load();
+  v.addEventListener('ended', () => {
+    v.style.opacity = '0';
+    setTimeout(() => { i = (i + 1) % list.length; load(); v.style.opacity = '1'; }, 260);
+  });
+  document.addEventListener('visibilitychange', () => { if(document.hidden) v.pause(); else start(); });
 }
 
 </script>
