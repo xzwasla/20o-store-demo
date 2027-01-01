@@ -77,25 +77,30 @@ img,svg{display:block; max-width:100%}
 .logo{display:flex; align-items:center; gap:9px}
 .logo-text{position:relative; display:inline-block; font-family:'Archivo Black',sans-serif; font-size:21px; line-height:1; letter-spacing:.02em}
 .logo-text small{display:block; font-family:'Cairo'; font-size:9.5px; color:var(--muted); letter-spacing:0; font-weight:700; margin-top:4px}
+.lang-btn{height:42px; min-width:46px; padding:0 12px; border-radius:12px; background:var(--surface); border:1px solid var(--line); font-family:'Archivo Black',sans-serif; font-size:13px; font-weight:800; color:var(--text); cursor:pointer}
+.lang-btn:hover{background:var(--surface2); border-color:var(--orange); color:var(--orange-ink)}
+.bn-lang{font-family:'Archivo Black',sans-serif; font-size:15px}
+html[dir="ltr"] body{font-family:'Archivo',sans-serif}
+html[dir="ltr"] .line-item,html[dir="ltr"] .summary-row,html[dir="ltr"] .tl-title{text-align:left}
 .brand-logo{display:block; height:34px; width:auto}
 .site-header .brand-logo{height:64px}
 .site-header .logo{gap:15px}
 @media (max-width:640px){
   :root{--header-h:70px}
-  .site-header .brand-logo{height:50px}
+  .site-header .brand-logo{height:44px}
   .site-header .logo{gap:10px}
   .site-header .wrap{gap:8px}
 }
 /* ---- معالجات لوجو الهيدر ---- */
 .hdr-logo{position:relative; display:inline-flex; align-items:center}
-.hdr-logo .lg-sheen{position:absolute; inset:0; pointer-events:none; background:linear-gradient(106deg,transparent 40%,rgba(255,255,255,.95) 50%,transparent 60%);
-  background-size:300% 100%; mix-blend-mode:screen; mask-size:contain; mask-repeat:no-repeat; mask-position:center;
+.hdr-logo .lg-sheen{position:absolute; inset:0; pointer-events:none; background:linear-gradient(100deg,transparent 46%,rgba(255,255,255,.55) 50%,transparent 54%);
+  background-size:340% 100%; mix-blend-mode:screen; mask-size:contain; mask-repeat:no-repeat; mask-position:center;
   -webkit-mask-size:contain; -webkit-mask-repeat:no-repeat; -webkit-mask-position:center; animation:lgShine 4.8s ease-in-out infinite}
 @keyframes lgShine{0%,58%{background-position:190% 0}82%,100%{background-position:-90% 0}}
 .lg-shine img{filter:drop-shadow(0 7px 12px rgba(40,20,30,.30)) drop-shadow(0 1px 2px rgba(40,20,30,.25))}
-.lg-halo::before{content:''; position:absolute; inset:-16px -20px; z-index:-1; border-radius:999px;
-  background:radial-gradient(closest-side, rgba(232,106,42,.42), rgba(232,106,42,.16) 62%, rgba(232,106,42,0) 78%);
-  filter:blur(1px); animation:lgHalo 5s ease-in-out infinite}
+.lg-halo::before{content:''; position:absolute; inset:-26px -30px; z-index:-1; border-radius:50%;
+  background:radial-gradient(closest-side, rgba(240,116,42,.55), rgba(240,116,42,.26) 55%, rgba(240,116,42,0) 76%);
+  filter:blur(3px); animation:lgHalo 5s ease-in-out infinite}
 @keyframes lgHalo{0%,100%{opacity:.85; transform:scale(1)}50%{opacity:1; transform:scale(1.06)}}
 .lg-halo img{filter:drop-shadow(0 4px 8px rgba(90,30,40,.25))}
 .lg-outline{position:relative}
@@ -126,7 +131,7 @@ img,svg{display:block; max-width:100%}
   position:fixed; bottom:0; right:0; left:0; z-index:60;
   background:rgba(255,255,255,.96); backdrop-filter:blur(14px);
   border-top:1px solid var(--line); padding:6px 8px calc(6px + env(safe-area-inset-bottom));
-  display:grid; grid-template-columns:repeat(4,1fr); gap:2px;
+  display:grid; grid-template-columns:repeat(5,1fr); gap:2px;
 }
 .bottom-nav a{
   display:flex; flex-direction:column; align-items:center; gap:3px; padding:7px 4px;
@@ -154,8 +159,9 @@ body{padding-bottom:76px}
 /* ---------- هيرو فول-بليد بصورة (الصورة PLACEHOLDER مؤقتة) ---------- */
 .hero-bleed{position:relative; overflow:hidden; background:var(--bg); padding-bottom:0}
 .hero-bleed .hero-media{position:relative; height:clamp(230px,52vw,420px)}
-.hero-bleed .hero-media img{width:100%; height:100%; object-fit:cover; display:block}
-@media(min-width:820px){.hero-bleed .hero-media img{object-position:center 18%}}
+.hero-bleed .hero-media img,.hero-bleed .hero-media video{width:100%; height:100%; object-fit:cover; display:block}
+.hero-video{background:var(--surface2)}
+@media(min-width:820px){.hero-bleed .hero-media img,.hero-bleed .hero-media video{object-position:center 18%}}
 .hero-bleed .hero-scrim{display:none; position:absolute; inset:0; pointer-events:none}
 .hero-bleed .hero-inner-bleed{position:relative; z-index:2; margin-top:0; padding-top:20px}
 .hero-copy{max-width:560px}
@@ -300,6 +306,7 @@ body.admin .snd-btn{display:none}
   .trust{grid-template-columns:repeat(4,1fr)}
   .hero-bleed .hero-media{height:clamp(360px,44vw,560px)}
   .hero-bleed .hero-scrim{display:block; background:linear-gradient(270deg, rgba(250,247,242,.99) 0%, rgba(250,247,242,.95) 26%, rgba(250,247,242,.55) 44%, rgba(250,247,242,0) 60%)}
+  [dir=ltr] .hero-bleed .hero-scrim{background:linear-gradient(90deg, rgba(250,247,242,.99) 0%, rgba(250,247,242,.95) 26%, rgba(250,247,242,.55) 44%, rgba(250,247,242,0) 60%)}
   .hero-bleed .hero-inner-bleed{margin-top:0; position:absolute; inset:0; display:flex; align-items:center; padding-top:0; padding-bottom:0}
   .hero-cats{position:absolute; inset-inline:0; bottom:0; padding-bottom:16px}
   .hero-bleed{padding-bottom:56px}
@@ -614,7 +621,14 @@ tbody tr.clickable{cursor:pointer}
 #toast.show{opacity:1; transform:translate(50%,0)}
 #toast div{background:#1b1712; color:#fff; font-weight:900; font-size:13px; padding:12px 20px; border-radius:999px; box-shadow:var(--shadow); white-space:nowrap}
 .empty{text-align:center; padding:50px 20px; color:var(--muted)}
-.empty svg{margin:0 auto 14px; opacity:.45}
+.coupon-row{display:flex; gap:8px; margin:14px 0 4px}
+.coupon-row input{flex:1; height:42px; border:1px solid var(--line); border-radius:12px; padding:0 12px; background:var(--surface); font-family:inherit; font-size:13.5px}
+.coupon-row .btn{height:42px; padding:0 16px; white-space:nowrap}
+.coupon-ok{font-size:12px; color:#1f7a4d; font-weight:700; margin-top:6px}
+.coupon-bad{font-size:12px; color:#c0392b; font-weight:700; margin-top:6px}
+@media(max-width:819px){.two-col{padding-bottom:96px}}
+
+.empty svg{margin:0 auto 14px; opacity:.45; width:66px; height:66px}
 .crumb{font-size:12px; color:var(--dim); font-weight:700; padding:14px 0 0}
 .crumb a:hover{color:var(--orange-deep)}
 footer.site-foot{border-top:1px solid var(--line); padding:26px 0 34px; margin-top:30px; color:var(--dim); font-size:12px}
@@ -982,6 +996,231 @@ const EXTRA_PRODUCTS = [
 PRODUCTS.push(...EXTRA_PRODUCTS);
 
 
+/* ===== 01c-i18n.js ===== */
+/* ================= عربي / إنجليزي ================= */
+const LANG_KEY = '20o_lang';
+function initLang(){
+  try{
+    const q = new URLSearchParams(location.search).get('lang');
+    if(q === 'en' || q === 'ar'){ localStorage.setItem(LANG_KEY, q); return q; }
+    return localStorage.getItem(LANG_KEY) || 'ar';
+  }catch(e){ return 'ar'; }
+}
+let LANG = initLang();
+
+const EN = {
+/* الهيدر والتنقل */
+"الرئيسية":"Home","المتجر":"Shop","وصل حديثاً":"New in","تتبع الأوردر":"Track order",
+"الفروع":"Stores","تواصل":"Contact","لوحة التحكم":"Admin","السلة":"Cart","تتبع":"Track",
+"ستريت وير":"Streetwear","رجوع للمتجر":"Back to store","رجوع":"Back",
+/* الهيرو */
+"وصل حديثاً — شتاء 2027":"New in — Winter 2027","اتفرج على الجديد":"See what's new",
+"اتفرج على القطع":"Shop the pieces","اشتري دلوقتي":"Buy now","تسوق حسب القسم":"Shop by category",
+"تسوق حسب البراند":"Shop by brand","البراندات":"Brands","اللي الناس بتشتريه":"What people buy",
+"أفضل ٥ منتجات":"Top 5 products","لوك بوك":"Lookbook","اللوك كامل من عندنا":"The full look, from us",
+"الطقم زي ما هو من الفرع: تيشيرت، بنطلون، وكاب. تقدر تسأل عن أي قطعة في اللوك على واتساب بالصورة.":"The full set as it is in store: tee, pants and cap. Ask about any piece on WhatsApp with a photo.",
+"شوف الكل":"See all","القطع":"Pieces","وصل حديثاً — كل الجديد":"New in — all the latest",
+/* المتجر */
+"كل المنتجات":"All products","الأقسام":"Categories","الكل":"All","هوديز":"Hoodies",
+"تيشيرتات":"T-shirts","سويت شيرتات":"Sweatshirts","بناطيل":"Pants","شورتات":"Shorts","جاكيتات":"Jackets",
+"العروض فقط":"Offers only","كل الألوان":"All colours","أبيض":"White","أسود":"Black","أحمر":"Red",
+"أخضر":"Green","بني":"Brown","بني غامق":"Dark brown","بيج":"Beige","بينك":"Pink","تركواز":"Turquoise",
+"رمادي":"Grey","زيتي":"Olive","كحلي":"Navy","لبني":"Light blue","نبيتي":"Maroon",
+"الترتيب: الأحدث":"Newest first","السعر: الأقل الأول":"Price: low to high","السعر: الأعلى الأول":"Price: high to low",
+"أعلى خصم":"Biggest discount","مسح الكل":"Clear all","شوف المنتج":"View product","ضيف للسلة":"Add to cart",
+"آخر قطعة":"Last piece","آخر 2 قطع":"Last 2 pieces","مقاس واحد":"One size","المقاس":"Size","اللون":"Colour",
+"الكمية":"Qty","المخزون في الفروع":"Stock in stores","الأكثر مبيعاً":"Best seller","جديد":"New",
+"اختيار المقاس":"Choose size","اختيار اللون":"Choose colour","المنتج":"Product","المنتجات":"Products",
+/* المنتج */
+"هودي بقصة أوفرسايز وقماش تقيل، دافي ومريح في اللبس اليومي.":"Oversized hoodie in heavy cotton — warm and easy for everyday wear.",
+"تيشيرت أوفرسايز":"Oversized tee","جينز باجي":"Baggy jeans","كاب":"Cap",
+/* السلة */
+"سلة الشراء":"Your cart","ملخص الأوردر":"Order summary","الإجمالي الفرعي":"Subtotal",
+"الشحن":"Shipping","الإجمالي":"Total","خصم":"Discount","كود خصم":"Promo code","تطبيق":"Apply",
+"جرّب 20O10 أو WELCOME15":"Try 20O10 or WELCOME15","كمّل الأوردر":"Checkout","كمّل تسوق":"Continue shopping",
+"السلة فاضية":"Your cart is empty","لسه محطتش حاجة. ابدأ من وصل حديثاً.":"Nothing here yet. Start with the new arrivals.",
+"روح المتجر":"Go to store","شيل":"Remove","بيتحسب حسب المحافظة":"Calculated by governorate",
+"الدفع عند الاستلام متاح، والفيزا عن طريق لينك دفع بعد تأكيد الأوردر.":"Cash on delivery is available; card payment via a payment link after the order is confirmed.",
+"الكود مش صح":"That code isn't valid","اكتب كود الخصم":"Enter a promo code",
+"جرّب 20O10 أو WELCOME15":"Try 20O10 or WELCOME15",
+/* الدفع */
+"بيانات الشحن":"Shipping details","الاسم بالكامل":"Full name","رقم الموبايل":"Mobile number",
+"المحافظة":"Governorate","المدينة / المنطقة":"City / area","العنوان بالتفصيل":"Street address",
+"ملاحظات (اختياري)":"Notes (optional)","طريقة الدفع":"Payment method","الدفع عند الاستلام":"Cash on delivery",
+"فيزا":"Card","تأكيد الأوردر":"Confirm order","إتمام الأوردر":"Checkout","الدفع والأوردر":"Payment & order",
+"مثال: أحمد سامي":"e.g. Ahmed Samy","مثال: 01012345678":"e.g. 01012345678",
+"تم تأكيد الأوردر":"Order confirmed","رقم الأوردر":"Order number","تابع الأوردر":"Track order",
+"شكراً لك":"Thank you","وصلك":"We'll deliver","يوصلك الشحن":"Delivery","عند الاستلام":"On delivery",
+"الدفع":"Payment","الطريقة أسهل من أي حاجة تانية.":"The easiest way to order.",
+/* تتبع */
+"اكتب رقم الأوردر اللي وصلك بعد الشراء.":"Enter the order number you got after purchase.",
+"اعرض حالة الأوردر":"Show order status","الأوردر مش موجود":"Order not found","العميل مش موجود":"Customer not found",
+"قيد التجهيز":"Preparing","تم الشحن":"Shipped","تم التسليم":"Delivered","مرتجع":"Returned","مرتجعات":"Returns",
+/* الفروع */
+"فرع X Mall — التجمع الخامس (جنب ووتر واي)":"X Mall branch — Fifth Settlement (next to Water Way)",
+"فرع ميجا مول — التجمع الخامس (جنب الجامعة الألمانية)":"Mega Mall branch — Fifth Settlement (next to GUC)",
+"افتح على الخريطة":"Open in maps","مفتوح دايماً — Always open":"Always open",
+"مفتوح دايماً — Always open":"Always open","فرعين في التجمع":"Two stores in Fifth Settlement",
+"تقدر تستلم أوردرك من الفرع، أو تتفرج على المقاسات والقطع بنفسك.":"Pick your order up from the store, or come try the sizes yourself.",
+"مفتوح دايماً":"Always open","التجمع":"Fifth Settlement","التجمع — جنب GUC":"Fifth Settlement — next to GUC",
+"التجمع — جنب Water Way":"Fifth Settlement — next to Water Way","إكس مول":"X Mall","الميجا مول":"Mega Mall",
+"الميجا / إكس مول":"Mega / X Mall","جنب GUC و Water Way":"Next to GUC and Water Way",
+"وابعت رقم الأوردر.":"Send us the order number.","في أقرب وقت.":"As soon as possible.",
+/* تواصل */
+"تواصل معنا":"Contact us","أي استفسار:":"Any question:","واتساب":"WhatsApp","إنستجرام":"Instagram",
+"إيميل":"Email","تيك توك":"TikTok","اتصال":"Call","كلمنا على واتساب":"Message us on WhatsApp",
+"واتساب وأرقام التليفون":"WhatsApp and phone numbers","حساباتنا":"Our accounts",
+"تابعنا على إنستجرام، أو ابعتلنا إيميل.":"Follow us on Instagram, or send us an email.",
+"للحجز والأوردرات والاستفسارات — مفتوح دايماً.":"For orders and questions — always open.",
+"واتساب 01040336741":"WhatsApp 01040336741",
+/* الفوتر */
+"شحن لكل المحافظات وخارج مصر":"Ships to every governorate and abroad","شحن لكل محافظات مصر.":"Ships across Egypt.",
+"شحن ٢٤-٤٨ ساعة":"Delivery in 24–48 hours","قطع أصلية ١٠٠٪":"100% authentic pieces",
+"استبدال أو استرجاع خلال ١٤ يوم":"14-day exchange or return","استبدال خلال ١٤ يوم":"14-day exchange",
+"استبدال ١٤ يوم":"14-day exchange","منتجات أصلية":"Authentic products","الشرط":"Condition",
+"براند ملابس مصري من ٢٠٢٤. نيكي تك وترابستار وتيشيرتات 20o — والأوردر بالـ DM بصورة الموديل.":"An Egyptian streetwear brand since 2024. Nike Tech, trapstar and 20o tees — order by DM with a photo of the model.",
+"براند مصري من ٢٠٢٤ — هوديز وتيشيرتات وبناطيل وشورتات. قطع أصلية، مقاسات كاملة من XS لـ XL، وفرعين في التجمع.":"An Egyptian brand since 2024 — hoodies, tees, pants and shorts. Authentic pieces, full sizes from XS to XL, two stores in Fifth Settlement.",
+/* سياسة */
+"الاستبدال والاسترجاع":"Exchange & returns","سياسة الاستبدال والاسترجاع":"Exchange & returns policy",
+"إزاي تعمل استبدال أو استرجاع":"How to exchange or return","إزاي تطلب":"How to order",
+"تفاصيل الشحن والاسترجاع":"Shipping & returns details","الشروط":"Conditions",
+"عندك ١٤ يوم من يوم الاستلام تغيّر القطعة أو ترجّعها، بشرط إنها تكون بحالتها.":"You have 14 days from delivery to exchange or return the piece, as long as it's in its original condition.",
+"القطعة بحالتها الأصلية، متستخدمتش ومتغسلتش.":"The piece must be unused, unwashed and in its original condition.",
+"التيكيت والشنطة موجودين.":"Tags and bag must be included.","الاستبدال خلال ١٤ يوم بشرط إن القطعة متستخدمتش والتاج موجود. الشحن بيتحسب في صفحة الدفع.":"Exchanges within 14 days as long as the piece is unused and the tag is attached. Shipping is calculated at checkout.",
+"القطع اللي عليها عيب في الصناعة بنستبدلها فوراً.":"Pieces with a manufacturing fault are replaced immediately.",
+"مدة الاستبدال أو الاسترجاع ١٤ يوم من يوم الاستلام.":"Exchange or return within 14 days of delivery.",
+"ابعت صورة القطعة":"Send a photo of the piece","نأكدلك المتاح":"We confirm availability",
+"نأكدلك المتاح والإجمالي":"We confirm availability and total","قول المقاس واللون":"Tell us size and colour",
+"والعنوان اللي تحب الشحن عليه.":"And the address you want it shipped to.",
+"والعنوان اللي تحب الشحن عليه.":"And the address you want it shipped to.",
+"والمقاس اللي عايزه بدل منها.":"And the size you want instead.","نستلم ونبعت البديل":"We collect and send the replacement",
+"ونحدد استلام القطعة من الفرع أو بالشحن.":"And arrange store pickup or delivery.",
+"الأوردر عندنا بالـ DM: ابعت صورة الموديل اللي عاجبك مع المقاس واللون، وهنأكدلك المتاح والسعر والشحن.":"You can order by DM: send a photo of the piece you like with size and colour, and we'll confirm availability, price and shipping.",
+"الأوردر بالـ DM بصورة الموديل، أو من الموقع مباشرة.":"Order by DM with a photo of the piece, or straight from the site.",
+"بنشحن لكل محافظات مصر، والشحن الدولي لخارج مصر متاح كمان.":"We ship across Egypt, and internationally too.",
+"رسوم الشحن داخل مصر بتتحدد حسب المحافظة وقت الأوردر.":"Shipping inside Egypt is set by governorate at checkout.",
+"شحن دولي لخارج مصر — التفاصيل على واتساب.":"International shipping — details on WhatsApp.",
+"الدفع عند الاستلام أو فيزا.":"Cash on delivery or card.","— دفع عند الاستلام أو فيزا.":"— Cash on delivery or card.",
+"وابعتلنا صورته على واتساب.":"And send us a photo on WhatsApp.","بشرط القطعة":"Subject to the piece",
+"في كل المحافظات":"Across all governorates","للجيزة":"For Giza","للقاهرة والجيزة":"For Cairo and Giza",
+"استلام من الفرع":"Store pickup","الإسكندرية":"Alexandria",
+/* لوحة التحكم */
+"إدارة متجر 20o":"20o store admin","من هنا تتابع الأوردرات والمخزون في الفرعين، وتشوف تقارير البيع.":"Follow orders and stock across both stores, and see sales reports.",
+"دخول لوحة التحكم":"Enter admin","نسخة تجريبية — الدخول من غير باسورد.":"Demo build — sign in without a password.",
+"الأوردرات":"Orders","المخزون":"Stock","العملاء":"Customers","التقارير":"Reports","الأوردر":"Order","العميل":"Customer",
+"الفرع":"Store","الحالة":"Status","التاريخ":"Date","الكمية":"Qty","إجمالي المبيعات":"Total sales",
+"إجمالي الأوردرات":"Total orders","عدد العملاء":"Customers","متوسط قيمة الأوردر":"Avg order value",
+"مبيعات النهاردة":"Today's sales","أوردرات محتاجة تجهيز":"Orders to prepare","آخر الأوردرات":"Recent orders",
+"مبيعات آخر ١٤ يوم":"Sales last 14 days","مبيعات ١٤ يوم":"14-day sales","مبيعات الفروع":"Store sales",
+"أوردرات ١٤ يوم":"14-day orders","التقرير الكامل":"Full report","آخر أوردر":"Last order","آخر":"Last",
+"نقل مخزون بين الفروع":"Transfer stock between stores","من فرع":"From store","إلى فرع":"To store",
+"نفّذ النقل":"Transfer","تنبيهات المخزون":"Stock alerts","عدد الأوردرات":"Orders","إجمالي الشراء":"Total spent",
+"عملاء أكتر من أوردر":"Repeat customers","من غير المرتجعات":"Excluding returns","بالقطع":"units",
+"كل الأوردرات":"All orders","كل الحالات":"All statuses","كل الفروع":"All stores","جديد + قيد التجهيز":"New + preparing",
+"خلص":"Out of stock","خلصان":"Sold out","لسه واصل":"Just arrived","مقاس XS":"Size XS",
+"من إجمالي":"of","دور على منتج، براند، أو قسم…":"Search a product, brand or category…",
+"دور برقم الأوردر أو اسم العميل":"Search by order number or customer name",
+"الأوردرات":"Orders","دور":"Search","بحث":"Search","تصفية":"Filter",
+/* الألوان والأحجام كما تظهر في المخزون */
+"مقاس S":"Size S","مقاس M":"Size M","مقاس L":"Size L","مقاس XL":"Size XL","مقاس 2XL":"Size 2XL",
+/* أسماء محافظات */
+"القاهرة":"Cairo","الجيزة":"Giza","الدقهلية":"Dakahlia","الشرقية":"Sharqia","القليوبية":"Qalyubia",
+"المنوفية":"Menoufia","أسيوط":"Assiut","الفيوم":"Fayoum","بورسعيد":"Port Said",
+"النهاردة":"today","اختار الموديل":"Choose the model","قطعة في الفرع":"units in store","__end__":"x",
+"بيتلبس بجد.":"Worn for real.","بجد.":"for real.","بيتلبس":"worn",
+"المبيعات آخر 14 يوم":"Sales last 14 days","مبيعات آخر 14 يوم":"Sales last 14 days",
+"متوسط الشراء للعميل":"Avg spend per customer","منتج واحد":"1 product","14 يوم":"14 days",
+"14 يوم استبدال أو استرجاع":"14-day exchange or return","، وعندك 14 يوم استبدال أو استرجاع.":", plus a 14-day exchange or return.",
+"اختيار الموديل":"Choose the model","الموبايل":"Mobile","دفع عند الاستلام أو فيزا.":"Cash on delivery or card.",
+"للتجربة السريعة — آخر أوردر في المتجر:":"Quick demo — the latest order in the store:",
+"بينقل الكمية من فرع لفرع تاني وبيتحدّث في نفس اللحظة.":"Moves stock from one store to another and updates instantly.",
+"© 2027 20o — كل الحقوق محفوظة":"© 2027 20o — All rights reserved",
+"افتح إكس مول على الخريطة":"Open X Mall in maps","افتح الميجا مول على الخريطة":"Open Mega Mall in maps",
+"اقفل الموسيقى":"Mute the music","شغّل الموسيقى":"Play the music","صورة 1":"Photo 1","صورة 2":"Photo 2","مبيعات آخر 14 يوم":"Sales last 14 days",
+"من إجمالي":"of total","6% من الأوردرات":"6% of orders","نشط":"active","معروض":"shown","إجمالي":"total",
+};
+const EN_RULES = [
+  [/ج\.م/g, 'EGP'],
+  [/(\d[\d,]*)\s*منتجات/g, '$1 products'],
+  [/(\d[\d,]*)\s*منتج(?![\u0600-\u06FF])/g, '$1 product'],
+  [/(\d[\d,]*)\s*قطعة/g, '$1 items'],
+  [/\b1 items\b/g, '1 item'],
+  [/\b1 products\b/g, '1 product'],
+  [/(\d[\d,]*)\s*أوردر/g, '$1 orders'],
+  [/(\d[\d,]*)\s*عميل/g, '$1 customers'],
+  [/(\d[\d,]*)\s*يوم/g, '$1 days'],
+  [/مقاس\s+/g, 'Size '],
+  [/يناير/g, 'Jan'], [/فبراير/g, 'Feb'], [/مارس/g, 'Mar'], [/أبريل/g, 'Apr'],
+  [/مايو/g, 'May'], [/يونيو/g, 'Jun'], [/يوليو/g, 'Jul'], [/أغسطس/g, 'Aug'],
+  [/سبتمبر/g, 'Sep'], [/أكتوبر/g, 'Oct'], [/نوفمبر/g, 'Nov'], [/ديسمبر/g, 'Dec'],
+  [/(\d{1,2}:\d{2})\s*م(?![\u0600-\u06FF])/g, '$1 PM'],
+  [/(\d{1,2}:\d{2})\s*ص(?![\u0600-\u06FF])/g, '$1 AM'],
+  [/\bمن إجمالي\b/g, 'of']
+];
+function arToEnDigits(s){
+  return s.replace(/[\u0660-\u0669]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x0660 + 48));
+}
+function ruleT(s){
+  let out = s, hit = false;
+  for(const [re, to] of EN_RULES){ if(re.test(out)){ out = out.replace(re, to); hit = true; } }
+  if(hit){ out = arToEnDigits(out); return out; }
+  if(/[\u0660-\u0669]/.test(s)) return arToEnDigits(s);
+  return undefined;
+}
+const EN_NORM = {};
+for(const k in EN){ EN_NORM[arToEnDigits(k)] = EN[k]; }
+const EN_KEYS = Object.keys(EN).filter(k=>k && k!=='__end__').sort((a,b)=>b.length-a.length);
+function dictPass(s){
+  let out = s;
+  for(const k of EN_KEYS){ if(out.indexOf(k) !== -1) out = out.split(k).join(EN[k]); }
+  return out;
+}
+function tr1(s){
+  if(LANG !== 'en' || typeof s !== 'string') return s;
+  const key = s.trim();
+  if(EN_NORM[key] !== undefined) return s.replace(key, EN_NORM[key]);
+  let out = dictPass(s);
+  const r = ruleT(out);
+  return r === undefined ? out : r;
+}
+function T(html){
+  if(LANG !== 'en') return html;
+  html = html.replace(/>([^<>]+)</g, function(m, txt){
+    const raw = txt.trim();
+    if(!raw) return m;
+    const key = arToEnDigits(raw);
+    let val = EN_NORM[key];
+    if(val === undefined){
+      const sub = dictPass(key);
+      const r = ruleT(sub);
+      if(sub === key && r === undefined) return m;
+      val = (r === undefined ? sub : r);
+    }
+    return '>' + txt.replace(raw, val) + '<';
+  });
+  html = html.replace(/(placeholder|aria-label|title|alt)="([^"]*)"/g, function(m, attr, val){
+    let t = EN_NORM[arToEnDigits(val)];
+    if(t === undefined){
+      const sub = dictPass(val);
+      const r = ruleT(sub);
+      if(sub === val && r === undefined) return m;
+      t = r === undefined ? sub : r;
+    }
+    return attr + '="' + t + '"';
+  });
+  return html;
+}
+function applyLang(){
+  document.documentElement.lang = LANG === 'en' ? 'en' : 'ar';
+  document.documentElement.dir = LANG === 'en' ? 'ltr' : 'rtl';
+}
+function toggleLang(){
+  LANG = LANG === 'en' ? 'ar' : 'en';
+  try{ localStorage.setItem(LANG_KEY, LANG); }catch(e){}
+  applyLang(); render();
+}
+
+
 /* ===== 02-core.js ===== */
 /* ---------- أدوات مساعدة ---------- */
 const LS_KEY = '20o_demo_v3';
@@ -1036,6 +1275,7 @@ function resetDemo(){
 /* ---------- توست ---------- */
 let toastTimer;
 function toast(msg){
+  if(typeof tr1==='function'){ msg = tr1(msg); }
   const el = document.getElementById('toast');
   el.innerHTML = '<div>'+esc(msg)+'</div>';
   el.classList.add('show');
@@ -1171,6 +1411,7 @@ function storeHeader(active){
       <a href="#/contact" class="${active==='contact'?'active':''}">تواصل</a>
     </nav>
     <div class="header-actions">
+      <button class="lang-btn" data-act="lang" aria-label="Language">${LANG==='en'?'ع':'EN'}</button>
       <a class="btn btn-sm admin-link" href="#/login">لوحة التحكم</a>
       <a class="icon-btn" href="#/cart" aria-label="السلة">${ICON.cart}${cartCount()?`<span class="badge">${cartCount()}</span>`:''}</a>
     </div>
@@ -1181,12 +1422,20 @@ function bottomNav(active){
     {k:'home', href:'#/', label:'الرئيسية', icon:ICON.home},
     {k:'shop', href:'#/shop', label:'المتجر', icon:ICON.shop},
     {k:'cart', href:'#/cart', label:'السلة', icon:ICON.cart},
-    {k:'track', href:'#/track', label:'تتبع', icon:ICON.track}
+    {k:'track', href:'#/track', label:'تتبع', icon:ICON.track},
+    {k:'lang', href:'#', label:'', icon:`<span class="bn-lang">${LANG==='en'?'ع':'EN'}</span>`, act:'lang'}
   ];
-  return `<nav class="bottom-nav">${items.map(i=>`<a href="${i.href}" class="${active===i.k?'active':''}">${i.icon}<span>${i.label}</span></a>`).join('')}</nav>`;
+  return `<nav class="bottom-nav">${items.map(i=>i.act
+    ? `<a href="${i.href}" data-act="${i.act}" class="${active===i.k?'active':''}">${i.icon}<span>${LANG==='en'?'Arabic':'عربي'}</span></a>`
+    : `<a href="${i.href}" class="${active===i.k?'active':''}">${i.icon}<span>${i.label}</span></a>`).join('')}</nav>`;
 }
 function cartCount(){ return cart.reduce((s,i)=>s+i.qty,0); }
 function cartTotal(){ return cart.reduce((s,i)=>s+i.price*i.qty,0); }
+/* أكواد خصم تجريبية */
+const COUPONS = {'20O10':10, 'WELCOME15':15, 'STREET20':20};
+let couponCode = '', couponPct = 0;
+function cartDiscount(){ return Math.round(cartTotal() * couponPct / 100); }
+function cartGrand(){ return cartTotal() - cartDiscount(); }
 
 /* ---------- الراوتر ---------- */
 function parseHash(){
@@ -1215,11 +1464,13 @@ function render(){
   else if(parts[0]==='branches') html = viewBranches();
   else if(parts[0]==='policy') html = viewPolicy();
   else html = viewHome();
+  if(LANG === 'en') html = T(html);
   app.innerHTML = html;
   app.classList.remove('page-in'); void app.offsetWidth; app.classList.add('page-in');
   window.scrollTo(0,0);
   if(window.__reveal) window.__reveal();
   if(parts[0]==='shop' || !parts[0]){ /* focus preserved by caller */ }
+  if(typeof initHeroVideo === 'function') initHeroVideo();
   if(window.__afterRender) { window.__afterRender(); window.__afterRender = null; }
 }
 window.addEventListener('hashchange', render);
@@ -1470,7 +1721,10 @@ function viewHome(){
   ${storeHeader('home')}
   <section class="hero hero-bleed${hv?' hero--'+hv:''}">
     <div class="hero-media hero-par${hv?' hero-par--'+hv:''}" id="heroPar" data-hero="${hv}">
-      <img class="hero-img" src="${heroImg}" alt="لوك شتاء 2027 — 20o" width="1120" height="630">
+      <video class="hero-img hero-video" id="heroVid" autoplay muted loop playsinline preload="metadata"
+        poster="poster-desk.jpg" data-desk="hero-desk.mp4" data-mob="hero-mob.mp4"
+        data-poster-desk="poster-desk.jpg" data-poster-mob="poster-mob.jpg"
+        aria-label="لوك شتاء 2027 — 20o"></video>
       ${heroLogo}
       ${hots.map(h=>`<button class="hs" data-hot="${h.pid}" style="--hx:${h.x}%; --hy:${h.y}%" aria-label="شوف المنتج"><span class="hs-dot"></span></button>`).join('')}
       <div class="hero-over">
@@ -1754,8 +2008,8 @@ function viewProduct(id){
 function viewCart(){
   if(!cart.length){
     return `${storeHeader('cart')}<div class="wrap"><div class="empty" style="padding:70px 20px">
-      ${ICON.cart}<h3>السلة فاضية</h3><p class="muted">لسه محطتش حاجة. ابدأ من وصل حديثاً.</p>
-      <a class="btn btn-primary" href="#/shop" style="margin-top:16px">اتفرج على المنتجات</a></div></div>${footer()}${bottomNav('cart')}`;
+      ${ICON.cart}<h3 style="font-size:20px; color:var(--text); margin:0 0 6px">السلة فاضية</h3><p class="muted" style="margin:0 0 18px">لسه محطتش حاجة. ابدأ من وصل حديثاً.</p>
+      <a class="btn btn-primary" href="#/shop">روح المتجر</a></div></div>${footer()}${bottomNav('cart')}`;
   }
   const sub = cartTotal();
   return `${storeHeader('cart')}
@@ -1789,8 +2043,14 @@ function viewCart(){
     <div class="panel">
       <h3>ملخص الأوردر</h3>
       <div class="summary-row"><span>الإجمالي الفرعي</span><b>${money(sub)}</b></div>
+      ${couponPct ? `<div class="summary-row"><span>خصم (${esc(couponCode)})</span><b style="color:#1f7a4d">− ${money(cartDiscount())}</b></div>` : ''}
       <div class="summary-row"><span>الشحن</span><b>بيتحسب حسب المحافظة</b></div>
-      <div class="summary-total"><span>الإجمالي</span><span>${money(sub)}</span></div>
+      <div class="summary-total"><span>الإجمالي</span><span>${money(cartGrand())}</span></div>
+      <div class="coupon-row">
+        <input id="couponInput" type="text" placeholder="كود خصم" value="${esc(couponCode)}" autocomplete="off">
+        <button class="btn btn-ghost" data-act="coupon-apply">تطبيق</button>
+      </div>
+      ${couponPct ? `<div class="coupon-ok">تم تطبيق الكود — خصم ${couponPct}%</div>` : `<div class="dim" style="font-size:11.5px; margin-top:6px">جرّب 20O10 أو WELCOME15</div>`}
       <a class="btn btn-primary btn-block" href="#/checkout" style="margin-top:16px">كمّل الأوردر</a>
       <p class="dim" style="font-size:11.5px; margin-top:10px">الدفع عند الاستلام متاح، والفيزا عن طريق لينك دفع بعد تأكيد الأوردر.</p>
     </div>
@@ -1848,7 +2108,7 @@ function viewCheckout(){
           <span><b>فيزا / ماستركارد</b><span>هيتبعتلك لينك دفع على الواتساب بعد تأكيد الأوردر.</span></span>
         </label>
 
-        <button class="btn btn-primary btn-block" type="submit" style="margin-top:8px">تأكيد الأوردر — ${money(sub+ship)}</button>
+        <button class="btn btn-primary btn-block" type="submit" style="margin-top:8px">تأكيد الأوردر — ${money(sub - cartDiscount() + ship)}</button>
         <p class="dim" style="font-size:11.5px; margin-top:10px">هيتم تجهيز الأوردر من ${esc(branchForGov(govObj.n).name)}.</p>
       </form>
     </div>
@@ -1856,8 +2116,9 @@ function viewCheckout(){
       <h3>ملخص الأوردر</h3>
       ${cart.map(it=>`<div class="summary-row"><span>${esc(it.name)} × ${it.qty}</span><b>${money(it.price*it.qty)}</b></div>`).join('')}
       <div class="summary-row" style="border-top:1px solid var(--line); margin-top:8px; padding-top:10px"><span>الإجمالي الفرعي</span><b>${money(sub)}</b></div>
+      ${couponPct ? `<div class="summary-row"><span>خصم (${esc(couponCode)})</span><b style="color:#1f7a4d">− ${money(cartDiscount())}</b></div>` : ''}
       <div class="summary-row"><span>الشحن — ${esc(govObj.n)}</span><b>${money(ship)}</b></div>
-      <div class="summary-total"><span>الإجمالي</span><span>${money(sub+ship)}</span></div>
+      <div class="summary-total"><span>الإجمالي</span><span>${money(sub - cartDiscount() + ship)}</span></div>
       <a class="btn btn-ghost btn-block" href="#/cart" style="margin-top:12px">رجوع للسلة</a>
     </div>
   </div></div>
@@ -2398,7 +2659,7 @@ function addToCart(p, size, colorName, qty){
   if(found) found.qty += qty;
   else cart.push({pid:p.id, name:p.name, size, color:colorName, hex:c.hex, price:p.price, qty});
   save();
-  toast('تمت الإضافة للسلة — ' + p.name);
+  toast(LANG==='en' ? ('Added to cart — ' + p.name) : ('تمت الإضافة للسلة — ' + p.name));
 }
 
 document.addEventListener('click', function(e){
@@ -2438,6 +2699,15 @@ document.addEventListener('click', function(e){
   if(act==='cart-qty'){
     const i = Number(el.dataset.i), d = Number(el.dataset.d);
     cart[i].qty = Math.max(1, Math.min(10, cart[i].qty + d));
+    save(); render(); return;
+  }
+  if(act==='lang'){ toggleLang(); return; }
+  if(act==='coupon-apply'){
+    const inp = document.getElementById('couponInput');
+    const code = ((inp && inp.value) || '').trim().toUpperCase();
+    if(!code){ toast('اكتب كود الخصم'); return; }
+    if(COUPONS[code]){ couponCode = code; couponPct = COUPONS[code]; toast('اتطبق كود ' + code + ' — خصم ' + couponPct + '%'); }
+    else { couponCode = ''; couponPct = 0; toast('الكود مش صح'); }
     save(); render(); return;
   }
   if(act==='cart-del'){
@@ -2603,6 +2873,7 @@ function submitTransfer(form){
 /* تشغيل */
 function boot(){
   loadState();
+  applyLang();
   if(!location.hash) location.hash = '#/';
   render();
   // إعادة التركيز على مربع البحث بعد إعادة الرسم
@@ -2782,6 +3053,23 @@ boot();
     });
   }, {passive:true});
 })();
+
+/* فيديو الهيرو: نسخة الديسكتوب/الموبايل + بوستر + تحميل مؤجل على الشبكة البطيئة */
+function initHeroVideo(){
+  const v = document.getElementById('heroVid');
+  if(!v || v.dataset.ready === '1') return;
+  const small = window.matchMedia('(max-width:819px)').matches;
+  const c = navigator.connection || {};
+  const slow = c.saveData === true || /^(slow-2g|2g)$/.test(c.effectiveType || '');
+  v.poster = small ? v.dataset.posterMob : v.dataset.posterDesk;
+  if(slow) return;
+  v.dataset.ready = '1';
+  v.src = small ? v.dataset.mob : v.dataset.desk;
+  v.load();
+  const play = () => { const pr = v.play(); if(pr && pr.catch) pr.catch(()=>{}); };
+  play();
+  document.addEventListener('visibilitychange', () => { if(document.hidden) v.pause(); else play(); });
+}
 
 </script>
 </body>
