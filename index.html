@@ -1057,6 +1057,60 @@ body.hero-clear .site-header{background:rgba(247,244,238,.94); border-bottom-col
   .pc-chev{display:none}
   .pc-body{max-height:min(44vh,400px)}
 }
+/* ---------- 2027-01: مرتجع من الفاتورة + اختصارات + موبايل ---------- */
+.ret-inline{margin-top:14px; border-top:1px dashed var(--line2); padding-top:12px}
+.ret-inline h4{font-size:13.5px; font-weight:900; margin-bottom:2px}
+.ret-inline .ret-sub{font-size:11.5px; color:var(--muted); font-weight:700; margin-bottom:10px; line-height:1.6}
+.ret-item{display:flex; align-items:center; gap:10px; padding:9px 0; border-bottom:1px solid var(--line); flex-wrap:wrap}
+.ret-item .ri-main{flex:1 1 130px; min-width:0}
+.ret-item .ri-name{font-size:12px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.ret-item .ri-meta{font-size:10.5px; color:var(--dim); font-weight:700; margin-top:2px}
+.ret-step{display:flex; align-items:center; gap:4px; flex:0 0 auto}
+.ret-step button{width:38px; height:38px; border-radius:9px; background:var(--surface2); border:1px solid var(--line); font-weight:900; font-size:16px; line-height:1; cursor:pointer}
+.ret-step button:disabled{opacity:.4; cursor:not-allowed}
+.ret-step span{min-width:24px; text-align:center; font-weight:900; font-size:13px}
+.ret-chips{display:flex; gap:6px; flex-wrap:wrap; margin-top:8px}
+.ret-chips .chip{padding:8px 12px; min-height:38px}
+.ret-sum{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:12px; padding:10px 12px; border-radius:10px; background:var(--surface2); border:1px solid var(--line); font-weight:900; font-size:13px}
+.ret-acts{display:flex; gap:8px; margin-top:10px; flex-wrap:wrap}
+.ret-acts .btn{flex:1 1 140px; justify-content:center}
+.ret-log{margin-top:14px}
+.ret-log .rl-head{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; flex-wrap:wrap}
+.ret-badge{font-size:10px; font-weight:900; border-radius:999px; padding:2px 8px; background:rgba(179,38,30,.10); color:var(--red); white-space:nowrap; vertical-align:middle}
+.keys-card{max-width:520px; margin-bottom:14px}
+.keys-grid{display:grid; grid-template-columns:auto 1fr; gap:9px 12px; font-size:12.5px; align-items:center; font-weight:800}
+.keys-grid kbd{font-family:inherit; font-size:11px; font-weight:900; border:1px solid var(--line2); border-bottom-width:2px; border-radius:7px; padding:3px 8px; background:var(--surface2); white-space:nowrap; direction:ltr; display:inline-block; min-width:38px; text-align:center}
+/* سجل الفواتير على الموبايل: كروت بدل جدول عريض */
+.log-cards{display:none; flex-direction:column; gap:8px}
+.log-card{border:1px solid var(--line); border-radius:12px; padding:10px 12px; background:var(--surface)}
+.log-card .lc-top{display:flex; align-items:center; justify-content:space-between; gap:8px}
+.log-card .lc-id{font-size:12px; font-weight:900; display:flex; align-items:center; gap:6px; min-width:0; font-family:'Archivo Black',sans-serif}
+.log-card .lc-meta{font-size:11px; color:var(--muted); font-weight:700; margin-top:4px; display:flex; gap:10px; flex-wrap:wrap}
+.log-card .lc-acts{display:flex; gap:6px; margin-top:9px; flex-wrap:wrap}
+.log-card .lc-acts .btn{flex:1 1 0; justify-content:center; min-height:38px}
+@media(max-width:620px){
+  .log-tbl{display:none}
+  .log-cards{display:flex}
+  .pt-size{min-height:40px; min-width:46px; padding:8px 10px; font-size:12px; justify-content:center}
+  .pt-sizes{gap:6px}
+  .pl-qty button{width:32px; height:32px}
+  .pc-head{height:56px}
+  .ret-item .ri-main{flex:1 1 100%}
+  .ret-acts .btn{flex:1 1 100%}
+}
+/* تحليلات الموبايل: منع خروج الكروت والجدول بره الشاشة */
+.ana-grid > *{min-width:0}
+.chart-card{min-width:0}
+.ana-sh > *{min-width:0}
+.ana-sh-meta{flex-wrap:wrap; row-gap:3px}
+@media(max-width:620px){
+  table.ana-zone-tbl{min-width:0}
+  table.ana-zone-tbl th, table.ana-zone-tbl td{padding:9px 7px; font-size:11px; white-space:normal}
+  .ana-sh{grid-template-columns:42px 1fr 20px; gap:6px; padding:8px}
+  .ana-sh-path{font-size:10px}
+  .ana-sh-meta{font-size:10px}
+}
+
 </style>
 </head>
 <body>
@@ -3398,7 +3452,7 @@ function adminAnalytics(q){
   }).join('');
   const table = `<div class="chart-card">
     <h3 style="font-size:14px; margin-bottom:10px">${L('تفاصيل المناطق','Zone details')}</h3>
-    <div class="tbl-wrap" style="border:0"><table>
+    <div class="tbl-wrap" style="border:0"><table class="ana-zone-tbl">
       <thead><tr><th>${L('المنطقة','Zone')}</th><th>${L('زوار','Visitors')}</th><th>${L('متوسط البقاء','Avg dwell')}</th><th>${L('نسبة من الزوار','Share')}</th></tr></thead>
       <tbody>${rows}</tbody></table></div>
   </div>`;
@@ -3448,7 +3502,8 @@ function adminAnalytics(q){
 
 /* ---------- حالة الكاشير ---------- */
 const POS = {branch:'mega', tab:'sale', lines:[], discType:'pct', discVal:0, pay:'cash',
-  custName:'', custPhone:'', cat:'', q:'', last:null, retQ:'', retOrder:null, retMsg:'', scanMsg:null, sheet:false, cashIn:0, cashPart:0, cam:false, camSrc:'cashier'};
+  custName:'', custPhone:'', cat:'', q:'', last:null, retQ:'', retOrder:null, retMsg:'', scanMsg:null, sheet:false, cashIn:0, cashPart:0, cam:false, camSrc:'cashier',
+  retOpen:null, retSel:{}, retReason:'size', retMethod:'cash', retDone:null, keysHelp:false};
 function posBranch(){ return BRANCHES.find(b=>b.id===POS.branch) || BRANCHES[0]; }
 function posSubtotal(){ return POS.lines.reduce((s,l)=>s+l.price*l.qty,0); }
 function posDiscount(){
@@ -3702,11 +3757,13 @@ function adminPos(q){
       <a class="chip ${POS.tab==='return'?'active':''}" href="#/admin/pos?branch=${POS.branch}&tab=return">مرتجع / استرداد</a>
       <a class="chip ${POS.tab==='log'?'active':''}" href="#/admin/pos?branch=${POS.branch}&tab=log">سجل الفواتير</a>
       ${POS.tab==='sale'?`<button class="chip ${POS.cam?'active':''}" data-act="pos-cam">كاميرا</button>`:''}
+      <button class="chip ${POS.keysHelp?'active':''}" data-act="pos-keys" aria-label="${(typeof LANG!=='undefined'&&LANG==='en')?'Keyboard shortcuts':'الاختصارات'}">${(typeof LANG!=='undefined'&&LANG==='en')?'?':'؟'}</button>
       <span class="grow"></span>
       ${BRANCHES.map(b=>`<a class="chip ${POS.branch===b.id?'active':''}" href="#/admin/pos?branch=${b.id}&tab=${POS.tab}">${esc(b.short)}</a>`).join('')}
     </div>`;
   const body = POS.tab==='return' ? posReturnView() : POS.tab==='log' ? posLogView() : posSaleView();
-  return adminShell('pos','الكاشير', tabs + body, `<span class="dim" style="font-size:12px; font-weight:700">${esc(posBranch().name)}</span>`);
+  const keys = POS.keysHelp ? posKeysPanel() : '';
+  return adminShell('pos','الكاشير', tabs + keys + body, `<span class="dim" style="font-size:12px; font-weight:700">${esc(posBranch().name)}</span>`);
 }
 
 /* ---------- الكاشير: الأكثر مبيعاً ---------- */
@@ -3875,6 +3932,56 @@ function posCartPanel(){
   </aside>`;
 }
 
+function posNewSale(){
+  POS.last=null; POS.lastRet=null; POS.retOrder=null; POS.retQ=''; POS.lines=[]; POS.discVal=0; POS.discType='pct';
+  POS.scanMsg=null; POS.q=''; POS.sheet=false; POS.cashIn=0; POS.cashPart=0; POS.pay='cash';
+  POS.retOpen=null; POS.retSel={}; POS.retDone=null;
+  render();
+}
+function posKeysPanel(){
+  const en = (typeof LANG!=='undefined' && LANG==='en');
+  const rows = [
+    ['F2', en?'New sale':'بيع جديد'],
+    ['F3', en?'Invoice log':'سجل الفواتير'],
+    ['F4', en?'Camera':'الكاميرا'],
+    ['Enter', en?'Confirm the sale':'تأكيد البيع'],
+    ['+ / −', en?'Last item qty':'كمية آخر صنف'],
+    ['Esc', en?'Cancel / close':'إلغاء / قفل اللوحة']
+  ];
+  return `<div class="chart-card keys-card">
+    <div class="between" style="margin-bottom:10px"><h3 style="font-size:14px">${en?'Keyboard shortcuts':'اختصارات الكيبورد'}</h3>
+      <button class="btn btn-sm" data-act="pos-keys">${en?'Close':'إغلاق'}</button></div>
+    <div class="keys-grid">${rows.map(function(r){ return `<kbd>${r[0]}</kbd><span>${r[1]}</span>`; }).join('')}</div>
+    <div class="dim" style="font-size:11.5px; margin-top:10px; font-weight:700">${en?'Enter in the barcode field adds the product.':'Enter في خانة الباركود بيضيف المنتج.'}</div>
+  </div>`;
+}
+function posCheckout(){
+  const en = (typeof LANG!=='undefined' && LANG==='en');
+  POS.sheet = false;
+  if(!POS.lines.length){ toast(en?'Invoice is empty':'الفاتورة فاضية'); return; }
+  const name = ((document.getElementById('posName')||{}).value||'').trim();
+  const phone = ((document.getElementById('posPhone')||{}).value||'').trim();
+  for(const l of POS.lines){
+    const p = productById(l.pid);
+    if(p && stockOf(p, POS.branch, l.size) < l.qty){ toast((en?'Out of stock: ':'مش متوفر: ')+l.name+' — '+(en?'size ':'مقاس ')+sizeLabel(l.size)); return; }
+  }
+  if(!posPayOK()){ toast(POS.pay==='cash' ? (en?'Cash received is less than the total':'المبلغ المستلم أقل من المطلوب') : (en?'Check the payment details':'راجع بيانات الدفع')); return; }
+  const items = POS.lines.map(l=>({pid:l.pid, name:l.name, size:l.size, color:l.color, qty:l.qty, price:l.price}));
+  const subtotal = posSubtotal(), discount = posDiscount();
+  DB.seq = (DB.seq||1042) + 1;
+  const order = {id:'20O-'+DB.seq, num:DB.seq, date:new Date().toISOString(), branch:POS.branch, status:'done', source:'pos',
+    customer:{name:name||'عميل نقدي', phone:phone||'—'},
+    addr:{gov:'', detail:'بيع في الفرع — '+branchName(POS.branch), note:''},
+    pay:POS.pay, payments:{cash:posCashPart(), card:posCardPart(), change:posChange(), received:POS.pay==='cash'?(Number(POS.cashIn)||0):0}, items, subtotal, ship:0, discount,
+    discountLabel: POS.discVal ? (POS.discType==='pct' ? 'خصم '+POS.discVal+'%' : 'خصم '+POS.discVal+' ج.م') : '',
+    total: subtotal-discount};
+  order.shot = posCamSnapshot(); order.camName = posCamName(POS.camSrc);
+  DB.orders.unshift(order);
+  items.forEach(it=>{ const p=productById(it.pid); if(p && p.stock[POS.branch] && typeof p.stock[POS.branch][it.size]==='number'){ p.stock[POS.branch][it.size] = Math.max(0, p.stock[POS.branch][it.size]-it.qty); } });
+  POS.last = order.id; POS.lines = []; POS.discVal = 0; POS.discType = 'pct'; POS.custName=''; POS.custPhone='';
+  POS.cashIn = 0; POS.cashPart = 0; POS.pay = 'cash'; POS.q = ''; POS.retOpen = null; POS.retSel = {}; POS.retDone = null;
+  save(); render(); toast((en?'Sold — ':'تم البيع — ')+order.id);
+}
 function posSaleView(){
   if(POS.last){
     return posReceiptCard(DB.orders.find(x=>x.id===POS.last));
@@ -4128,39 +4235,135 @@ function posWaSend(o){
   });
 }
 
+/* ---------- المرتجع من داخل الفاتورة ---------- */
+function posOrderReturns(id){ return (DB.returns||[]).filter(function(r){ return r.orderId===id; }); }
+function posReturnedQty(orderId, pid, size){
+  return posOrderReturns(orderId).reduce(function(s,r){
+    return s + r.items.filter(function(x){ return x.pid===pid && x.size===size; })
+                      .reduce(function(t,x){ return t + (Number(x.qty)||0); },0);
+  },0);
+}
+function posOrderReturnedQty(o){
+  return ((o&&o.items)||[]).reduce(function(s,it){ return s + posReturnedQty(o.id, it.pid, it.size); },0);
+}
+function retReasonLabel(v){
+  const en = (typeof LANG!=='undefined' && LANG==='en');
+  const key2ar = {size:'مقاس غلط', defect:'عيب في القطعة', mind:'العميل غيّر رأيه', other:'سبب تاني'};
+  const ar2en = {'مقاس غلط':'Wrong size','عيب في القطعة':'Defective item','العميل غيّر رأيه':'Changed their mind',
+                 'المقاس مش مظبوط':'Wrong size','غلط في الفاتورة':'Wrong invoice','سبب تاني':'Other'};
+  const ar = key2ar[v] || v || '—';
+  return en ? (ar2en[ar] || ar) : ar;
+}
+function posRetPanel(o){
+  const en = (typeof LANG!=='undefined' && LANG==='en');
+  const sel = POS.retSel || {};
+  const reasons = [['size', en?'Wrong size':'مقاس غلط'], ['defect', en?'Defective item':'عيب في القطعة'], ['mind', en?'Changed their mind':'العميل غيّر رأيه']];
+  let amount = 0;
+  const rows = o.items.map(function(it,i){
+    const done = posReturnedQty(o.id, it.pid, it.size);
+    const left = Math.max(0, it.qty - done);
+    const q = Math.max(0, Math.min(Number(sel[i])||0, left));
+    amount += q * it.price;
+    return `<div class="ret-item">
+      <div class="ri-main">
+        <div class="ri-name">${esc(it.name)}</div>
+        <div class="ri-meta">${sizeLabel(it.size)} · ${en?'sold':'اتبيع'} ${it.qty}${done?` · ${en?'returned':'اترجّع'} ${done}`:''} · ${money(it.price)}</div>
+      </div>
+      <div class="ret-step">
+        <button type="button" data-act="pos-ret-qty" data-i="${i}" data-d="-1" ${q<=0?'disabled':''} aria-label="-">−</button>
+        <span>${q}</span>
+        <button type="button" data-act="pos-ret-qty" data-i="${i}" data-d="1" ${q>=left?'disabled':''} aria-label="+">+</button>
+      </div>
+      <button type="button" class="btn btn-sm" data-act="pos-ret-all" data-i="${i}" ${left?'':'disabled'}>${left ? (q>=left ? (en?'Clear':'مسح') : (en?'All':'الكل')) : (en?'Returned':'مترجّع')}</button>
+    </div>`;
+  }).join('');
+  return `<div class="ret-inline">
+    <h4>${en?'Return / refund':'مرتجع / استرداد'}</h4>
+    <div class="ret-sub">${en?'Pick the pieces and the qty from this invoice. Stock goes back to the branch and the return is logged against the invoice.':'اختار القطع والكمية من الفاتورة دي. القطع بترجع للمخزون والمرتجع بيتسجل مرتبط بالفاتورة.'}</div>
+    ${rows}
+    <div class="ret-chips">${reasons.map(function(r){ return `<button type="button" class="chip ${(POS.retReason||'size')===r[0]?'active':''}" data-act="pos-ret-reason" data-r="${r[0]}">${r[1]}</button>`; }).join('')}</div>
+    <div class="ret-chips">
+      <button type="button" class="chip ${POS.retMethod!=='card'?'active':''}" data-act="pos-ret-method" data-m="cash">${en?'Cash refund':'استرداد كاش'}</button>
+      <button type="button" class="chip ${POS.retMethod==='card'?'active':''}" data-act="pos-ret-method" data-m="card">${en?'Back to card':'على الفيزا'}</button>
+    </div>
+    <div class="ret-sum"><span>${en?'Refund amount':'قيمة المرتجع'}</span><span>${money(amount)}</span></div>
+    <div class="ret-acts">
+      <button type="button" class="btn btn-primary" data-act="pos-ret-confirm" data-id="${o.id}" ${amount>0?'':'disabled'}>${en?'Confirm return':'تأكيد المرتجع'}</button>
+      <button type="button" class="btn btn-ghost" data-act="pos-ret-close">${en?'Cancel':'إلغاء'}</button>
+    </div>
+  </div>`;
+}
+function posRetConfirm(orderId){
+  const en = (typeof LANG!=='undefined' && LANG==='en');
+  const o = DB.orders.find(function(x){ return x.id===orderId; });
+  if(!o){ toast(en?'Invoice not found':'الفاتورة مش موجودة'); return; }
+  const key2ar = {size:'مقاس غلط', defect:'عيب في القطعة', mind:'العميل غيّر رأيه'};
+  const items = []; let amount = 0;
+  o.items.forEach(function(it,i){
+    const done = posReturnedQty(o.id, it.pid, it.size);
+    const left = Math.max(0, it.qty - done);
+    const q = Math.max(0, Math.min(Number(POS.retSel[i])||0, left));
+    if(q>0){ items.push({pid:it.pid, name:it.name, size:it.size, color:it.color, qty:q, price:it.price}); amount += q*it.price; }
+  });
+  if(!items.length){ toast(en?'Pick at least one piece':'اختار قطعة واحدة على الأقل'); return; }
+  DB.rtSeq = (DB.rtSeq||2001) + 1;
+  const reasonKey = POS.retReason || 'size';
+  const ret = {id:'RT-'+DB.rtSeq, num:DB.rtSeq, date:new Date().toISOString(), orderId:o.id, branch:o.branch,
+    items:items, amount:amount, method:(POS.retMethod==='card'?'card':'cash'),
+    reasonKey:reasonKey, reason:(key2ar[reasonKey]||'سبب تاني'), source:'invoice'};
+  DB.returns = DB.returns || [];
+  DB.returns.unshift(ret);
+  items.forEach(function(it){
+    const p = productById(it.pid);
+    if(p && p.stock[o.branch] && typeof p.stock[o.branch][it.size]==='number'){ p.stock[o.branch][it.size] += it.qty; }
+  });
+  const allQty = o.items.reduce(function(s,i){ return s+i.qty; },0);
+  if(posOrderReturnedQty(o) >= allQty) o.status = 'return';
+  POS.retOpen = null; POS.retSel = {}; POS.retDone = ret.id;
+  save(); render();
+  toast((en?'Return logged — ':'تم تسجيل المرتجع — ') + ret.id);
+}
+
 function posReceiptCard(o){
   if(!o) return '';
+  const en = (typeof LANG!=='undefined' && LANG==='en');
+  const rets = posOrderReturns(o.id);
+  const retQty = posOrderReturnedQty(o);
+  const retAmt = rets.reduce(function(s,r){ return s+(Number(r.amount)||0); },0);
+  const soldQty = o.items.reduce(function(s,i){ return s+i.qty; },0);
+  const doneRet = POS.retDone ? (DB.returns||[]).find(function(r){ return r.id===POS.retDone && r.orderId===o.id; }) : null;
   return `<div class="chart-card pos-receipt-card">
     <div class="row" style="gap:10px; margin-bottom:12px"><span class="pos-ok">${ICON.check}</span>
       <div><h3 style="font-size:16px">تمت الفاتورة</h3><div class="dim" style="font-size:12px">${esc(o.id)} · ${esc(branchName(o.branch))}</div></div>
     </div>
     ${posReceiptHTML(o)}
+    ${rets.length?`<div class="ret-sum" style="margin-top:12px"><span>${en?'Returned from this invoice':'مرتجع من الفاتورة دي'}</span><span>${retQty} ${en?'pcs':'قطعة'} · ${money(retAmt)}</span></div>`:''}
+    ${doneRet?`<div class="ps-msg ok" style="margin-top:12px">${ICON.ok}<span>${en?'Return logged':'اتسجل المرتجع'} — ${esc(doneRet.id)} · ${money(doneRet.amount)}</span></div>`:''}
     <div class="row" style="gap:8px; margin-top:14px; flex-wrap:wrap">
       <button class="btn btn-primary btn-sm" data-act="pos-new">فاتورة جديدة</button>
       <button class="btn btn-sm" data-act="pos-print" data-id="${o.id}">طباعة الفاتورة</button>
       <button class="btn btn-sm" data-act="pos-wa" data-id="${o.id}">${ICON.wa}إرسال على واتساب</button>
-      <a class="btn btn-sm" href="#/admin/pos?branch=${POS.branch}&tab=return&order=${o.id}">مرتجع</a>
+      <button class="btn btn-sm" data-act="pos-ret-open" data-id="${o.id}" ${retQty>=soldQty?'disabled':''}>${ICON.refund}${en?'Return':'مرتجع'}</button>
       <a class="btn btn-sm" href="#/admin/pos?branch=${POS.branch}&tab=log">سجل الفواتير</a>
     </div>
+    ${POS.retOpen===o.id ? posRetPanel(o) : ''}
   </div>`;
 }
 
 /* ---------- سجل الفواتير ---------- */
 function posLogView(){
-  const list = DB.orders.filter(o=>o.source==='pos').slice(0,60);
-  const payLabel = o=> o.pay==='split' ? 'كاش + فيزا' : (o.pay==='card' ? 'فيزا' : 'كاش');
-  return `<div class="chart-card">
-    <div class="between" style="margin-bottom:12px">
-      <div><h3 style="font-size:14px">سجل الفواتير</h3><div class="dim" style="font-size:11.5px">كل فواتير الكاشير المحفوظة — تعرضها أو تطبعها أو تبعتّها على واتساب.</div></div>
-      <span class="dim" style="font-size:11.5px; font-weight:800">${list.length} فاتورة</span>
-    </div>
-    <div class="tbl-wrap" style="border:0">
-      <table><thead><tr><th>الفاتورة</th><th>الوقت</th><th>العميل</th><th>القطع</th><th>الإجمالي</th><th>الدفع</th><th></th></tr></thead>
-      <tbody>${list.length?list.map(o=>`<tr>
-        <td class="mono">${o.shot?`<img class="log-shot" src="${o.shot}" alt="">`:''}${esc(o.id)}</td>
+  const en = (typeof LANG!=='undefined' && LANG==='en');
+  const list = DB.orders.filter(function(o){ return o.source==='pos'; }).slice(0,60);
+  const payLabel = function(o){ return o.pay==='split' ? (en?'Cash + Card':'كاش + فيزا') : (o.pay==='card' ? (en?'Card':'فيزا') : (en?'Cash':'كاش')); };
+  const rets = (DB.returns||[]).slice(0,40);
+  const retCount = function(o){ return posOrderReturns(o.id).length; };
+  const pcs = function(o){ return o.items.reduce(function(s,i){ return s+i.qty; },0); };
+  const badge = function(o){ return retCount(o) ? ` <span class="ret-badge">${en?'return':'مرتجع'}</span>` : ''; };
+  const rows = list.map(function(o){ return `<tr>
+        <td class="mono">${o.shot?`<img class="log-shot" src="${o.shot}" alt="">`:''}${esc(o.id)}${badge(o)}</td>
         <td>${fmtDate(o.date,true)}</td>
         <td>${esc(o.customer.name)}</td>
-        <td>${o.items.reduce((s,i)=>s+i.qty,0)}</td>
+        <td>${pcs(o)}</td>
         <td style="font-weight:900">${money(o.total)}</td>
         <td><span class="pill ok">${payLabel(o)}</span></td>
         <td class="row" style="gap:6px; justify-content:flex-end">
@@ -4168,8 +4371,55 @@ function posLogView(){
           <button class="btn btn-sm" data-act="pos-print" data-id="${o.id}">طباعة</button>
           <button class="btn btn-sm" data-act="pos-wa" data-id="${o.id}" aria-label="إرسال على واتساب">${ICON.wa}</button>
         </td>
-      </tr>`).join(''):`<tr><td colspan="7" class="muted" style="text-align:center; padding:26px">مفيش فواتير محفوظة لسه</td></tr>`}</tbody></table>
+      </tr>`; }).join('');
+  const cards = list.map(function(o){ return `<div class="log-card">
+      <div class="lc-top"><span class="lc-id">${o.shot?`<img class="log-shot" src="${o.shot}" alt="">`:''}${esc(o.id)}${badge(o)}</span>
+        <b style="font-size:13.5px">${money(o.total)}</b></div>
+      <div class="lc-meta"><span>${fmtDate(o.date,true)}</span><span>${esc(o.customer.name)}</span><span>${pcs(o)} ${en?'pcs':'قطعة'}</span><span>${payLabel(o)}</span></div>
+      <div class="lc-acts">
+        <button class="btn btn-sm" data-act="pos-receipt" data-id="${o.id}">${en?'View':'عرض'}</button>
+        <button class="btn btn-sm" data-act="pos-print" data-id="${o.id}">${en?'Print':'طباعة'}</button>
+        <button class="btn btn-sm" data-act="pos-wa" data-id="${o.id}">${ICON.wa}${en?'WhatsApp':'واتساب'}</button>
+      </div>
+    </div>`; }).join('');
+  const retPcs = function(r){ return r.items.reduce(function(s,i){ return s+i.qty; },0); };
+  const retPay = function(r){ return r.method==='card' ? (en?'Card':'فيزا') : (en?'Cash':'كاش'); };
+  const retRows = rets.map(function(r){ return `<tr>
+      <td class="mono">${esc(r.id)}</td>
+      <td>${fmtDate(r.date,true)}</td>
+      <td><button class="btn btn-sm" data-act="pos-receipt" data-id="${esc(r.orderId)}">${esc(r.orderId)}</button></td>
+      <td>${retPcs(r)}</td>
+      <td style="font-weight:900">${money(r.amount)}</td>
+      <td>${retPay(r)}</td>
+      <td>${esc(retReasonLabel(r.reasonKey||r.reason))}</td>
+    </tr>`; }).join('');
+  const retCards = rets.map(function(r){ return `<div class="log-card">
+      <div class="lc-top"><span class="lc-id">${esc(r.id)}</span><b style="font-size:13.5px">${money(r.amount)}</b></div>
+      <div class="lc-meta"><span>${fmtDate(r.date,true)}</span><span>${retPcs(r)} ${en?'pcs':'قطعة'}</span><span>${retPay(r)}</span><span>${esc(retReasonLabel(r.reasonKey||r.reason))}</span></div>
+      <div class="lc-acts"><button class="btn btn-sm" data-act="pos-receipt" data-id="${esc(r.orderId)}">${en?'Invoice':'الفاتورة'} ${esc(r.orderId)}</button></div>
+    </div>`; }).join('');
+  return `<div class="chart-card">
+    <div class="between" style="margin-bottom:12px">
+      <div><h3 style="font-size:14px">سجل الفواتير</h3><div class="dim" style="font-size:11.5px">كل فواتير الكاشير المحفوظة — تعرضها أو تطبعها أو تبعتّها على واتساب.</div></div>
+      <span class="dim" style="font-size:11.5px; font-weight:800">${list.length} فاتورة</span>
     </div>
+    <div class="tbl-wrap log-tbl" style="border:0">
+      <table><thead><tr><th>الفاتورة</th><th>الوقت</th><th>العميل</th><th>القطع</th><th>الإجمالي</th><th>الدفع</th><th></th></tr></thead>
+      <tbody>${list.length?rows:`<tr><td colspan="7" class="muted" style="text-align:center; padding:26px">مفيش فواتير محفوظة لسه</td></tr>`}</tbody></table>
+    </div>
+    <div class="log-cards">${cards || `<p class="muted" style="text-align:center; padding:22px; font-size:12.5px">${en?'No invoices saved yet':'مفيش فواتير محفوظة لسه'}</p>`}</div>
+  </div>
+  <div class="chart-card ret-log">
+    <div class="rl-head">
+      <div><h3 style="font-size:14px">${en?'Returns':'المرتجعات'}</h3><div class="dim" style="font-size:11.5px">${en?'Every return is linked to its original invoice.':'كل مرتجع مرتبط بالفاتورة الأصلية.'}</div></div>
+      <span class="dim" style="font-size:11.5px; font-weight:800">${rets.length} ${en?'returns':'مرتجع'}</span>
+    </div>
+    ${rets.length?`<div class="tbl-wrap log-tbl" style="border:0">
+      <table><thead><tr><th>${en?'Return':'المرتجع'}</th><th>${en?'Time':'الوقت'}</th><th>${en?'Invoice':'الفاتورة'}</th><th>${en?'Pcs':'القطع'}</th><th>${en?'Amount':'المبلغ'}</th><th>${en?'Refund':'الاسترداد'}</th><th>${en?'Reason':'السبب'}</th></tr></thead>
+      <tbody>${retRows}</tbody></table>
+    </div>
+    <div class="log-cards">${retCards}</div>`
+    :`<p class="muted" style="text-align:center; padding:18px; font-size:12.5px">${en?'No returns yet':'مفيش مرتجعات لسه'}</p>`}
   </div>`;
 }
 
@@ -4338,33 +4588,29 @@ document.addEventListener('click', function(e){
     POS.cashIn = v==='exact' ? posTotal() : (Number(POS.cashIn)||0) + Number(v);
     render(); return;
   }
-  if(act==='pos-new'){ POS.last=null; POS.lastRet=null; POS.retOrder=null; POS.retQ=''; POS.lines=[]; POS.discVal=0; POS.discType='pct'; POS.scanMsg=null; POS.q=''; POS.sheet=false; POS.cashIn=0; POS.cashPart=0; POS.pay='cash'; render(); return; }
-  if(act==='pos-checkout'){
-    POS.sheet = false;
-    if(!POS.lines.length){ toast('الفاتورة فاضية'); return; }
-    const name = ((document.getElementById('posName')||{}).value||'').trim();
-    const phone = ((document.getElementById('posPhone')||{}).value||'').trim();
-    for(const l of POS.lines){
-      const p = productById(l.pid);
-      if(p && stockOf(p, POS.branch, l.size) < l.qty){ toast('مش متوفر: '+l.name+' — مقاس '+sizeLabel(l.size)); return; }
-    }
-    if(!posPayOK()){ toast(POS.pay==='cash' ? 'المبلغ المستلم أقل من المطلوب' : 'راجع بيانات الدفع'); return; }
-    const items = POS.lines.map(l=>({pid:l.pid, name:l.name, size:l.size, color:l.color, qty:l.qty, price:l.price}));
-    const subtotal = posSubtotal(), discount = posDiscount();
-    DB.seq = (DB.seq||1042) + 1;
-    const order = {id:'20O-'+DB.seq, num:DB.seq, date:new Date().toISOString(), branch:POS.branch, status:'done', source:'pos',
-      customer:{name:name||'عميل نقدي', phone:phone||'—'},
-      addr:{gov:'', detail:'بيع في الفرع — '+branchName(POS.branch), note:''},
-      pay:POS.pay, payments:{cash:posCashPart(), card:posCardPart(), change:posChange(), received:POS.pay==='cash'?(Number(POS.cashIn)||0):0}, items, subtotal, ship:0, discount,
-      discountLabel: POS.discVal ? (POS.discType==='pct' ? 'خصم '+POS.discVal+'%' : 'خصم '+POS.discVal+' ج.م') : '',
-      total: subtotal-discount};
-    order.shot = posCamSnapshot(); order.camName = posCamName(POS.camSrc);
-    DB.orders.unshift(order);
-    items.forEach(it=>{ const p=productById(it.pid); if(p && p.stock[POS.branch] && typeof p.stock[POS.branch][it.size]==='number'){ p.stock[POS.branch][it.size] = Math.max(0, p.stock[POS.branch][it.size]-it.qty); } });
-    POS.last = order.id; POS.lines = []; POS.discVal = 0; POS.discType = 'pct'; POS.custName=''; POS.custPhone='';
-    POS.cashIn = 0; POS.cashPart = 0; POS.pay = 'cash'; POS.q = '';
-    save(); render(); toast('تم البيع — '+order.id); return;
+  if(act==='pos-new'){ posNewSale(); return; }
+  if(act==='pos-checkout'){ posCheckout(); return; }
+  if(act==='pos-keys'){ POS.keysHelp = !POS.keysHelp; render(); return; }
+  if(act==='pos-ret-open'){ POS.retOpen = el.dataset.id; POS.retSel = {}; POS.retDone = null; POS.retReason = POS.retReason || 'size'; render(); return; }
+  if(act==='pos-ret-close'){ POS.retOpen = null; POS.retSel = {}; render(); return; }
+  if(act==='pos-ret-qty'){
+    const ro = DB.orders.find(x=>x.id===POS.retOpen); if(!ro) return;
+    const ri = Number(el.dataset.i), rd = Number(el.dataset.d);
+    const rit = ro.items[ri]; if(!rit) return;
+    const rleft = Math.max(0, rit.qty - posReturnedQty(ro.id, rit.pid, rit.size));
+    const rcur = Math.min(Number(POS.retSel[ri])||0, rleft);
+    POS.retSel[ri] = Math.max(0, Math.min(rleft, rcur + rd));
+    render(); return;
   }
+  if(act==='pos-ret-all'){
+    const ro = DB.orders.find(x=>x.id===POS.retOpen); if(!ro) return;
+    const ri = Number(el.dataset.i); const rit = ro.items[ri]; if(!rit) return;
+    const rleft = Math.max(0, rit.qty - posReturnedQty(ro.id, rit.pid, rit.size));
+    POS.retSel[ri] = (Number(POS.retSel[ri])||0) >= rleft ? 0 : rleft;
+    render(); return;
+  }
+  if(act==='pos-ret-reason'){ POS.retReason = el.dataset.r; render(); return; }
+  if(act==='pos-ret-confirm'){ posRetConfirm(el.dataset.id); return; }
   if(act==='pos-ret-search'){ const v=((document.getElementById('retSearch')||{}).value||'').trim(); POS.retQ=v; POS.retOrder=null; render(); return; }
   if(act==='pos-ret-pick'){ POS.retOrder = el.dataset.id; POS.lastRet=null; render(); return; }
   if(act==='pos-ret-method'){ POS.retMethod = el.dataset.m; render(); return; }
@@ -4536,6 +4782,50 @@ document.addEventListener('keydown', function(e){
   if(e.key === 'Escape'){
     e.target.value = '';
     if(POS.scanMsg){ POS.scanMsg = null; render(); }
+  }
+});
+
+/* اختصارات الكاشير: F2 / F3 / F4 / Enter / + - / Esc */
+document.addEventListener('keydown', function(e){
+  const pp = parseHash().parts;
+  if(!(pp[0]==='admin' && pp[1]==='pos')) return;
+  const en = (typeof LANG!=='undefined' && LANG==='en');
+  const t = e.target || {};
+  const tag = (t.tagName||'').toLowerCase();
+  const typing = tag==='input' || tag==='textarea' || tag==='select';
+  const k = e.key;
+  if(k==='F2'){ e.preventDefault(); POS.tab='sale'; posNewSale(); return; }
+  if(k==='F3'){ e.preventDefault(); location.hash = '#/admin/pos?branch='+POS.branch+'&tab=log'; return; }
+  if(k==='F4'){ e.preventDefault(); POS.cam = !POS.cam; render(); if(POS.cam) setTimeout(posCamStart,30); return; }
+  if(t.id==='posScan') return;
+  if(k==='Escape'){
+    e.preventDefault();
+    if(POS.retOpen){ POS.retOpen=null; POS.retSel={}; render(); return; }
+    if(POS.keysHelp){ POS.keysHelp=false; render(); return; }
+    if(POS.cam){ POS.cam=false; render(); return; }
+    if(POS.sheet){ POS.sheet=false; render(); return; }
+    if(POS.lines.length){ POS.lines=[]; POS.discVal=0; POS.cashIn=0; POS.cashPart=0; POS.pay='cash'; render(); toast(en?'Sale cancelled':'اتلغى البيع'); return; }
+    if(POS.last || POS.lastRet){ posNewSale(); return; }
+    return;
+  }
+  if(k==='Enter'){
+    if(typing && t.id!=='posCashIn' && t.id!=='posCashPart') return;
+    if(POS.retOpen) return;
+    if(!POS.lines.length) return;
+    e.preventDefault();
+    if(!posPayOK()){ toast(en?'Cash received is less than the total':'المبلغ المستلم أقل من المطلوب'); return; }
+    posCheckout(); return;
+  }
+  if(typing) return;
+  if(k==='+' || k==='=' || k==='Add'){
+    const last = POS.lines[POS.lines.length-1];
+    if(!last) return;
+    e.preventDefault(); last.qty = Math.min(20, last.qty+1); render(); return;
+  }
+  if(k==='-' || k==='_' || k==='Subtract'){
+    const last = POS.lines[POS.lines.length-1];
+    if(!last) return;
+    e.preventDefault(); last.qty = Math.max(1, last.qty-1); render(); return;
   }
 });
 
